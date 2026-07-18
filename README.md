@@ -1,75 +1,224 @@
 # 💸 Affiliate Payout Management System
 
-A scalable backend system built using **Node.js, Express.js, and MongoDB** to manage affiliate payouts. The project automates advance payouts, sale reconciliation, withdrawals, and failed payout recovery while following clean architecture and real-world backend development practices.
+<div align="center">
 
-> **Tech Stack:** Node.js • Express.js • MongoDB • Mongoose • Express Validator • Node-Cron
+### 🚀 A Backend System for Managing Affiliate Payouts
+
+Built using **Node.js, Express.js, MongoDB & Mongoose**
+
+Automates **Advance Payouts • Sale Reconciliation • Withdrawals • Failed Payout Recovery**
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge\&logo=express)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge\&logo=mongodb\&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)
+![Mongoose](https://img.shields.io/badge/Mongoose-DD0000?style=for-the-badge)
+
+</div>
 
 ---
 
-#  Project Overview
+# 📌 About The Project
 
-Affiliate sales are initially marked as **Pending**. The system provides users with a **10% Advance Payout** for eligible sales. Once the sales are verified, an administrator reconciles them as **Approved** or **Rejected**.
+Affiliate companies process thousands of sales every day. Every sale starts as **Pending**, but users often require an **Advance Payout** before the sale is finally approved.
 
-- **Approved:** Remaining payout is credited.
-- **Rejected:** Previously paid advance is adjusted from the user's balance.
+This project implements a complete payout management system that handles the entire payout lifecycle while ensuring:
 
-The system also supports:
+* ✅ No duplicate advance payouts
+* ✅ Correct final payout calculation
+* ✅ Automatic adjustment for rejected sales
+* ✅ Withdrawal restrictions
+* ✅ Failed payout recovery
+* ✅ Complete payout history
 
-- Advance Payout Processing
-- Final Payout Calculation
-- Withdrawal Management
-- Failed Payout Recovery
-- 24-Hour Withdrawal Restriction
-- Complete Financial Transaction History
+The project follows a **clean MVC architecture** with a dedicated **Service Layer**, making it scalable, maintainable, and production-ready.
 
 ---
 
 # ✨ Features
 
-- 👤 User Management
-- 🛒 Affiliate Sale Management
-- 💰 10% Advance Payout Processing
-- ✅ Sale Reconciliation (Approved / Rejected)
-- 💳 Final Payout Calculation
-- 💸 Withdrawal Requests
-- ⏳ One Withdrawal per 24 Hours
-- 🔄 Failed Payout Recovery
-- 📜 Complete Payout History
-- ✔️ Request Validation
-- ⚡ Modular MVC Architecture
+### 👤 User Module
+
+* Create affiliate users
+* Maintain withdrawable balance
+* Track last withdrawal time
 
 ---
 
-#  Tech Stack
+### 🛒 Sale Module
 
-| Category | Technology |
-|----------|------------|
-| Language | JavaScript |
-| Runtime | Node.js |
-| Framework | Express.js |
-| Database | MongoDB |
-| ODM | Mongoose |
-| Validation | Express Validator |
-| Scheduler | Node-Cron |
+* Create Pending sales
+* Store affiliate earnings
+* Brand-wise sales management
 
 ---
 
-#  Project Architecture
+### 💰 Advance Payout Module
+
+* Automatically process eligible Pending sales
+* Credit **10% Advance Payout**
+* Prevent duplicate payouts
+* Create payout history
+
+---
+
+### ✅ Reconciliation Module
+
+Admin can reconcile every sale.
+
+**Approved**
 
 ```
-Client
-   │
-REST API
-   │
-Routes
-   │
-Controllers
-   │
-Services
-   │
-Models
-   │
-MongoDB
+Final Payout = Earnings − Advance Paid
+```
+
+**Rejected**
+
+```
+Adjustment = − Advance Paid
+```
+
+---
+
+### 💳 Withdrawal Module
+
+* Withdraw available balance
+* One withdrawal every **24 hours**
+* Automatic balance deduction
+* Withdrawal history
+
+---
+
+### 🔄 Failed Payout Recovery
+
+Handles payment failures such as:
+
+* Failed
+* Cancelled
+* Rejected
+
+The system automatically:
+
+* Refunds user balance
+* Updates payout status
+* Updates withdrawal status
+* Prevents duplicate recovery
+
+---
+
+# 🏗️ System Architecture
+
+```
+               Client
+
+                  │
+
+             REST APIs
+
+                  │
+
+              Express Routes
+
+                  │
+
+             Controllers
+
+                  │
+
+               Services
+
+                  │
+
+      ┌───────────┴───────────┐
+
+      │                       │
+
+ Validators               Utilities
+
+      │                       │
+
+      └───────────┬───────────┘
+
+                  │
+
+                Models
+
+                  │
+
+               MongoDB
+```
+
+---
+
+# 🖼️ System Diagrams
+
+## 🏛️ System Architecture
+
+![Architecture](docs/images/image%201.jpg)
+
+---
+
+## 🗄️ Entity Relationship Diagram
+
+![ER Diagram](docs/images/image%202.png)
+
+---
+
+## 💰 Advance Payout Workflow
+
+![Advance Flow](docs/images/image%203.png)
+
+---
+
+## ✅ Reconciliation Workflow
+
+![Reconciliation](docs/images/image%204.png)
+
+---
+
+## 💳 Withdrawal Workflow
+
+![Withdrawal](docs/images/image%205.png)
+
+---
+
+## 🔄 Failed Recovery Workflow
+
+![Recovery](docs/images/image%206.png)
+
+---
+
+# 🔄 Complete Business Workflow
+
+```
+Create User
+      │
+      ▼
+Create Sale
+      │
+      ▼
+Pending Sale
+      │
+      ▼
+Advance Payout (10%)
+      │
+      ▼
+Admin Reconciliation
+      │
+      ├─────────────┐
+      ▼             ▼
+Approved        Rejected
+      ▼             ▼
+Final Payout   Adjustment
+      │
+      ▼
+Withdrawable Balance
+      │
+      ▼
+Withdrawal Request
+      │
+      ▼
+Failed Recovery (If Needed)
 ```
 
 ---
@@ -78,13 +227,13 @@ MongoDB
 
 ```
 affiliate-payout-system
-│
+
 ├── docs
-│   ├── LLD.md
-│   ├── DATABASE_SCHEMA.md
-│   ├── CLASS_DESIGN.md
 │   ├── API_DOCUMENTATION.md
+│   ├── CLASS_DESIGN.md
+│   ├── DATABASE_SCHEMA.md
 │   ├── DESIGN_DECISIONS.md
+│   ├── LLD.md
 │   └── images
 │
 ├── src
@@ -102,95 +251,67 @@ affiliate-payout-system
 │
 ├── server.js
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
 ---
 
-# 📖 Documentation
+# 📚 Documentation
 
-| Document | Description |
-|----------|-------------|
-| 📄 [Low Level Design](./docs/LLD.md) | System architecture and workflows |
-| 🗄️ [Database Schema](./docs/DATABASE_SCHEMA.md) | Collections and relationships |
-| 🏛️ [Class Design](./docs/CLASS_DESIGN.md) | Models, services, and controllers |
-| 🌐 [API Documentation](./docs/API_DOCUMENTATION.md) | API endpoints and examples |
-| ⚙️ [Design Decisions](./docs/DESIGN_DECISIONS.md) | Architecture choices and trade-offs |
-
----
-
-# 🔄 Business Workflow
-
-```
-Create User
-      │
-      ▼
-Create Sale
-      │
-      ▼
-Pending Sale
-      │
-      ▼
-Advance Payout (10%)
-      │
-      ▼
-Admin Reconciliation
-      │
-      ├───────────────┐
-      ▼               ▼
-Approved          Rejected
-      ▼               ▼
-Final Payout     Adjustment
-      │
-      ▼
-Withdrawable Balance
-      │
-      ▼
-Withdrawal Request
-      │
-      ▼
-Failed Recovery (If Needed)
-```
+| 📄 File                  | Description                         |
+| ------------------------ | ----------------------------------- |
+| **LLD.md**               | Complete Low Level Design           |
+| **DATABASE_SCHEMA.md**   | Database Collections & ER Diagram   |
+| **CLASS_DESIGN.md**      | MVC & Class Design                  |
+| **API_DOCUMENTATION.md** | REST API Documentation              |
+| **DESIGN_DECISIONS.md**  | Architecture Decisions & Trade-offs |
 
 ---
 
-# 🌐 API Endpoints
+# 🌐 REST APIs
 
-| Method | Endpoint |
-|--------|----------|
-| GET | `/` |
-| POST | `/api/users` |
-| POST | `/api/sales` |
-| POST | `/api/payouts/advance` |
-| PATCH | `/api/reconciliation/:saleId` |
-| POST | `/api/withdrawals` |
-| PATCH | `/api/recovery/:withdrawalId` |
-
-📌 Complete API details are available in **[API_DOCUMENTATION.md](./docs/API_DOCUMENTATION.md)**.
+| Method | Endpoint                      | Description               |
+| ------ | ----------------------------- | ------------------------- |
+| GET    | `/`                           | Health Check              |
+| POST   | `/api/users`                  | Create User               |
+| POST   | `/api/sales`                  | Create Sale               |
+| POST   | `/api/payouts/advance`        | Process Advance Payout    |
+| PATCH  | `/api/reconciliation/:saleId` | Reconcile Sale            |
+| POST   | `/api/withdrawals`            | Withdraw Balance          |
+| PATCH  | `/api/recovery/:withdrawalId` | Recover Failed Withdrawal |
 
 ---
 
-# 🚀 Installation
+# ⚙️ Installation
 
-### Clone Repository
+## Clone Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/aditiverma13/affiliate-payout-system.git
 ```
 
-### Move into Project
+---
+
+## Move to Project
 
 ```bash
 cd affiliate-payout-system
 ```
 
-### Install Dependencies
+---
+
+## Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Create `.env`
+---
+
+## Configure Environment Variables
+
+Create a `.env` file.
 
 ```env
 PORT=5000
@@ -198,13 +319,15 @@ PORT=5000
 MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
 ```
 
-### Start Development Server
+---
+
+## Run Development Server
 
 ```bash
 npm run dev
 ```
 
-Server starts at:
+Server
 
 ```
 http://localhost:5000
@@ -214,9 +337,9 @@ http://localhost:5000
 
 # 🧪 API Testing
 
-The APIs were tested using **Postman**.
+The complete backend was tested using **Postman**.
 
-Test flow followed:
+Testing Flow
 
 ```
 Health Check
@@ -248,60 +371,73 @@ Failed Payout Recovery
 
 ---
 
-# 📷 Project Screenshots
-
-Add screenshots inside **docs/images** and reference them here.
-
-Example:
-
-```md
-## System Architecture
-
-![Architecture](docs/images/system-architecture.png)
-
-## Workflow
-
-![Workflow](docs/images/workflow.png)
-
-## ER Diagram
-
-![ER Diagram](docs/images/er-diagram.png)
-
-## Sequence Flow
-
-![Sequence](docs/images/sequence-flow.png)
-```
-
----
-
 # 🎯 Assignment Requirements Covered
 
-- ✅ Low Level Design (LLD)
-- ✅ Database Schema
-- ✅ Class Design
-- ✅ REST APIs
-- ✅ Business Workflows
-- ✅ Edge Case Handling
-- ✅ Working JavaScript Implementation
-- ✅ Design Decisions
-- ✅ Complete Documentation
+✔ Low Level Design (LLD)
+
+✔ Database Schema
+
+✔ Class Design
+
+✔ REST APIs
+
+✔ Business Workflow
+
+✔ Edge Case Handling
+
+✔ Failure Scenarios
+
+✔ JavaScript Implementation
+
+✔ Design Decisions
+
+✔ Complete Documentation
+
+✔ Working Backend
 
 ---
 
-# 🔮 Future Improvements
+# 🚀 Future Enhancements
 
-- JWT Authentication
-- Role-Based Authorization
-- Payment Gateway Integration
-- Email Notifications
-- Automated Cron Scheduling
-- Docker Support
-- Unit & Integration Testing
-- Dashboard & Analytics
+* JWT Authentication
+* Role-Based Authorization
+* Payment Gateway Integration
+* Email Notifications
+* Automated Cron Scheduling
+* Docker Deployment
+* Unit Testing
+* Integration Testing
+* Dashboard & Analytics
+* Redis Caching
+* Logging & Monitoring
 
 ---
 
-# 👨‍💻 Author
+# 🛠️ Tech Stack
+
+| Category        | Technology        |
+| --------------- | ----------------- |
+| Language        | JavaScript        |
+| Runtime         | Node.js           |
+| Framework       | Express.js        |
+| Database        | MongoDB           |
+| ODM             | Mongoose          |
+| Validation      | Express Validator |
+| Scheduler       | Node-Cron         |
+| API Testing     | Postman           |
+| Version Control | Git & GitHub      |
+
+---
+
+# 📂 Repository
+
+**GitHub Repository**
+
+👉 https://github.com/aditiverma13/affiliate-payout-system
+
+---
+
+# 👩‍💻 Author
 
 **Aditi Verma**
 
@@ -309,8 +445,19 @@ B.Tech (Electronics & Communication Engineering)
 
 Full Stack Developer | MERN Stack | Backend Development
 
+### Connect with Me
+
+* 💼 GitHub: https://github.com/aditiverma13
+* 🔗 LinkedIn: **Add your LinkedIn profile URL here**
+
 ---
 
 # ⭐ Thank You
 
-Thank you for reviewing this project. Feedback and suggestions are always welcome.
+Thank you for taking the time to review this assignment.
+
+This project was developed following the business requirements provided in the assignment, with a focus on clean architecture, modular code organization, scalability, and maintainability.
+
+I hope this implementation demonstrates my understanding of backend development, system design, REST API development, and real-world business logic.
+
+**Thank you for your consideration! 🚀**
